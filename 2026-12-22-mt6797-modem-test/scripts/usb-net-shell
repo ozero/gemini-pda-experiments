@@ -1,0 +1,18 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: MIT
+# Bring up the Gemini's built-in USB Ethernet gadget and serve a shell on it.
+# The daemon binds only to the USB-DATA address 10.15.19.82:2323.
+export PATH=/bin
+bb=/bin/busybox
+waited=0
+while [ ! -d /sys/class/net/usb0 ] && [ "$waited" -lt 30 ]; do
+    $bb sleep 1
+    waited=$((waited + 1))
+done
+if [ ! -d /sys/class/net/usb0 ]; then
+    exec $bb sleep 30
+fi
+$bb ip link set usb0 up
+$bb ip address replace 10.15.19.82/24 dev usb0
+$bb echo "usb-net-shell: listening on 10.15.19.82:2323" >/dev/kmsg
+exec /bin/usb-shelld 10.15.19.82 2323

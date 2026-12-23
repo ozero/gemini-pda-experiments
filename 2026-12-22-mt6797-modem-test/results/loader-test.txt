@@ -1,0 +1,16 @@
+test=md1-fs-register.py on this PC with copies of the private modem-calibration backups
+backup_inputs_used_as_copies=nvdata.img protect1.img protect2.img
+copy_integrity=SHA256SUMS entries matched before and after; original backups unchanged
+md_tree_files=nvdata:1097 protect1:3 protect2:2
+md_tree_bytes=nvdata:2126576 protect1:2792 protect2:2788
+manifest_sha256=Z:e1a922b422cc1f6c5e64ae28d48cc393682e6148505503d97a26c0267c9bb6c3 X:6e831167b07877f5b5f643e771eb5086ac641eeb4a431f9826a7aabb8b52c528 Y:ce77c4a411e0334f1d008742149154328a44f25ddb19f91ea1ca47ada1539314
+tmpfs_limits=Z:33554432 bytes/4096 inodes, X:8388608 bytes/1024 inodes, Y:8388608 bytes/1024 inodes
+tmpfs_superblocks=distinct
+tmpfs_mount_type=tmpfs for all three roots
+copied_tree_digest_check=byte-identical for all three roots
+provider_ioctl=MT6797_MD1_FS_REGISTER_RAM_ROOTS version=1 accepted
+provider_double=validated directory fds, tmpfs type, limits, distinct superblocks
+negative_checks=symlink source refused before mount; missing --confirm-modem-start refused
+sandbox=docker python:3.12-alpine mount namespace; only temporary tmpfs roots and fake provider exercised
+real_partition_mounts=none
+hardware_write=none

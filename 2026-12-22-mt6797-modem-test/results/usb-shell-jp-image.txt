@@ -1,0 +1,31 @@
+variant=usb-shell-jp
+build_profile=mt6797-a53-modem
+kernel_release=7.3.8-gemini-a53-modem
+boot.img bytes=9711616 sha256=48a16769bb3976fb6206452420b74ce22ff00ef1c422ea297f173a61f9a2cd50
+boot2-padded.img bytes=16777216 sha256=a3dadbd3184fc9a693c632c97748491f59f031711b80a06eccc49c32a96883e3
+boot_image_within_16mib=true
+ramdisk.img bytes=1951832 sha256=6381d53f656463a56fa7b2a47ac9d477541151e436a9bea58a56e867ea79a1df
+keymap_layout=jp-jis-english-group
+keymap.file=etc/gemini-jp.bkeymap
+keymap.bytes=2311
+keymap.sha256=001a714f4681f71186d0ed99260a530b2984d2b5a4749e923ffd1fc2261bd1c1
+keymap.source_sha256=56baafdde43da9e3d66474f231a9bfd9d8d9fda40cd4c4af939ae1251db426cb
+init.keymap_line=loadkmap-inline-etc-gemini-jp.bkeymap
+etc/gemini-us.bkeymap=absent
+usb_net_shell.device=usb0
+usb_net_shell.address=10.15.19.82/24
+usb_net_shell.listen=10.15.19.82:2323
+usb_shelld.bytes=597856
+usb_shelld.static_aarch64=true
+inittab_respawn=/bin/usb-net-shell
+unpack_kernel_gz_matches_build=true
+unpack_kernel_gz_sha256=f2cf168d6e67ffadde212d32991d312b5620e9086298ad4a7980c9ede6c965b7
+unpack_dtb_matches_build=true
+unpack_dtb_sha256=da75da6f11a7c574c1ca0fb7dd623fe06b710028f633748909605df0e8beb647
+unpack_ramdisk_matches_build=true
+unpack_ramdisk_sha256=6381d53f656463a56fa7b2a47ac9d477541151e436a9bea58a56e867ea79a1df
+unpack_decompressed_kernel_bytes=21553160
+lk_validation=passed
+default_options_reproduce_original=true
+contains_calibration=no
+hardware_write=none
